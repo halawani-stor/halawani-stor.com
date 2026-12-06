@@ -4,7 +4,7 @@
   'use strict';
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BEE = '<svg viewBox="0 0 60 60"><g class="wing"><ellipse cx="22" cy="18" rx="11" ry="7" fill="#fff" opacity=".85" stroke="#9ec5d6"/><ellipse cx="38" cy="18" rx="11" ry="7" fill="#fff" opacity=".85" stroke="#9ec5d6"/></g><ellipse cx="30" cy="36" rx="18" ry="14" fill="#FFC94A" stroke="#3A2008" stroke-width="2.5"/><path d="M24 23v26M33 22v28M42 26v20" stroke="#3A2008" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="34" r="7" fill="#3A2008"/><circle cx="12" cy="32" r="1.8" fill="#fff"/><path d="M10 28q-3-8-8-8M15 27q0-9-4-12" stroke="#3A2008" stroke-width="2" fill="none"/><path d="M48 36l7 2-7 2z" fill="#3A2008"/></svg>';
-  const says = ['زززز 🍯', 'عسل طازج!', 'تعال شوف!', 'حلّي يومك', 'بزززز'];
+  const says = ['زززز 🍯', 'عسل طازج!', 'تعال شوف!', 'حلّي يومك', 'زززز'];
   const FX = {
     bees: [],
     start() {
