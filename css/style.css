@@ -515,7 +515,9 @@ html{overflow-x:clip}
 .is-paid{white-space:nowrap}.is-foot{flex-wrap:wrap}
 @media(max-width:480px){.is-seal{width:96px;height:96px}}
 
-:root[data-theme="dark"] .product,
-:root[data-theme="dark"] .product * {
-  color: #000000 !important;
+:root[data-theme="dark"] .product .p-info h3,
+:root[data-theme="dark"] .product .more p,
+:root[data-theme="dark"] .product .more li,
+:root[data-theme="dark"] .product .more h4 {
+    color: #000 !important;
 }
