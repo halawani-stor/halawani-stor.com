@@ -346,6 +346,7 @@
   /* ---------------- home ---------------- */
 
 
+
 function initHome() {
   const grid = $('#products-grid');
 
@@ -355,10 +356,6 @@ function initHome() {
 
       return `
         <article class="card product" data-pid="${p.id}">
-          ${isPreorder ? `
-            <div class="preorder-badge">حجز مسبق</div>
-          ` : ''}
-
           <div class="p-main">
             <div class="jar">
               <img src="${esc(p.img || 'images/logo.png')}"
@@ -369,9 +366,7 @@ function initHome() {
               <h3>${esc(p.name)}</h3>
 
               ${isPreorder ? `
-                <p class="preorder-date">
-                  متاح للحجز الآن - التسليم 22 ديسمبر 2026
-                </p>
+                <p class="preorder-date">تصل الشحنة 22/12</p>
               ` : ''}
 
               <p class="price">${fmt(p.price)}</p>
@@ -444,6 +439,7 @@ function initHome() {
     }
   }
 }
+
 
 
 
