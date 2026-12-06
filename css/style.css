@@ -22,7 +22,7 @@
 }
 
 /* ============ الوضع الداكن: كريمي على أسود ============ */
-/* :root[data-theme="dark"]{
+:root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0b0b0a; --paper:#171715; --alt:#11110f;
   --ink:#f3ead2; --muted:#a79f88; --line:#2e2c26;
@@ -41,7 +41,7 @@
   --pill-shipped-bg:#172a4a; --pill-shipped:#9fc0f5;
   --pill-cancelled-bg:#3d1a17; --pill-cancelled:#f2a29b;
   --shadow:0 8px 24px rgba(0,0,0,.55);
-} */
+}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -514,3 +514,12 @@ html{overflow-x:clip}
 @media(max-width:860px){.hero-banner img.hero-bee{height:auto;bottom:auto;aspect-ratio:1600/897}}
 .is-paid{white-space:nowrap}.is-foot{flex-wrap:wrap}
 @media(max-width:480px){.is-seal{width:96px;height:96px}}
+
+:root[data-theme="dark"] .product {
+  color: #000000;
+}
+
+:root[data-theme="dark"] .product .weight,
+:root[data-theme="dark"] .product .price {
+  color: #000000;
+}
