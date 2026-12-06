@@ -525,20 +525,21 @@ html{overflow-x:clip}
 
 
 
-.product .preorder-badge {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 12px;
-  padding: 7px 18px;
+
+.preorder-badge {
   background: #d4a24a;
   color: #141412;
+  padding: 8px 20px;
   border-radius: 30px;
+  width: fit-content;
+  margin: 0 auto 12px;
   font-weight: 800;
-  font-size: 14px;
 }
 
-.product .preorder-date {
+.preorder-date {
   color: #b88632;
   font-weight: 800;
-  margin: 8px 0;
+  text-align: center;
+  margin: 10px 0;
 }
+
