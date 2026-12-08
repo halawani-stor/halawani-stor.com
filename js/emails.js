@@ -61,7 +61,7 @@
   function customerRows(o) {
     const c = o.customer || {};
     let r = infoRow('الاسم', esc(c.name)) +
-      infoRow('رقم التليفون', `<span dir="ltr">${esc(c.phone)}</span>`) +
+      infoRow('رقم الجوال', `<span dir="ltr">${esc(c.phone)}</span>`) +
       (c.city ? infoRow('المدينة', esc(c.city)) : '') +
       infoRow('العنوان', nl2br(c.address)) +
       (c.national ? infoRow('العنوان الوطني', `<span dir="ltr">${esc(c.national)}</span>`) : '');
