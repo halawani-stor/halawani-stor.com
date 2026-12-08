@@ -347,85 +347,92 @@
 
 
 
-function initHome() {
-  const grid = $('#products-grid');
+/* ---- استبدل دالة initHome كلها في js/app.js بهذه النسخة ---- */
+  function initHome() {
+    const grid = $('#products-grid');
 
-  if (grid) {
-    grid.innerHTML = C.PRODUCTS.map((p) => {
-      const isPreorder = p.id === 'baladi';
+    if (grid) {
+      grid.innerHTML = C.PRODUCTS.map((p) => {
+        const isPreorder = p.id === 'baladi';
 
-      return `
-        <article class="card product" data-pid="${p.id}">
-          <div class="p-main">
-            <div class="jar">
-              <img src="${esc(p.img || 'images/logo.png')}"
-                   alt="${esc(p.name)}" loading="lazy">
-            </div>
-
-            <div class="p-info">
-              <h3>${esc(p.name)}</h3>
-
-              ${isPreorder ? `
-                <p class="preorder-date">تصل الشحنة 22/12</p>
-              ` : ''}
-
-              <p class="price">${fmt(p.price)}</p>
-
-              <div class="row">
-                <button class="btn btn-primary" data-add="${p.id}">
-                  ${isPreorder ? 'احجز الآن' : 'أضف للسلة'}
-                </button>
-
-                <a class="btn btn-outline" href="buy.html?add=${p.id}">
-                  ${isPreorder ? 'احجز الآن' : 'اشتري الآن'}
-                </a>
+        return `
+          <article class="card product" data-pid="${p.id}">
+            <div class="p-main">
+              <div class="jar">
+                <img src="${esc(p.img || 'images/logo.png')}" alt="${esc(p.name)}" loading="lazy">
+                ${isPreorder ? '<span class="soldout-ribbon">نفدت الدفعة</span>' : ''}
               </div>
 
-              <button class="more-btn" type="button"
-                data-more="${p.id}" aria-expanded="false">
-                اعرف المزيد ‹
-              </button>
+              <div class="p-info">
+                <h3>${esc(p.name)}</h3>
+
+                ${isPreorder ? `
+                  <div class="preorder-box">
+                    <span class="po-badge">الدفعة الحالية نفدت</span>
+                    <p>متاح <strong>حجز مسبق مؤقت</strong> حتى وصول الباخرة يوم <strong>22 ديسمبر</strong> بنفس السعر الثابت.</p>
+                    <small>350 ريال شامل الضريبة والشحن حتى باب البيت</small>
+                  </div>
+                ` : ''}
+
+                <p class="price">${fmt(p.price)}</p>
+
+                <div class="row">
+                  <button class="btn btn-primary" data-add="${p.id}">
+                    ${isPreorder ? 'احجز الآن' : 'أضف للسلة'}
+                  </button>
+
+                  <a class="btn btn-outline" href="buy.html?add=${p.id}">
+                    ${isPreorder ? 'احجز الآن' : 'اشتري الآن'}
+                  </a>
+                </div>
+
+                <button class="more-btn" type="button" data-more="${p.id}" aria-expanded="false">
+                  اعرف المزيد ‹
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="more">
-            <button class="more-close" type="button"
-              data-more="${p.id}" aria-label="إغلاق">×</button>
-            <p class="more-desc">${esc(p.desc || '')}</p>
-            <h4>التعريف</h4>
-            <p>${esc(p.intro || '')}</p>
-            <h4>المميزات</h4>
-            <ul>${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-          </div>
-        </article>
-      `;
-    }).join('');
+            <div class="more">
+              <button class="more-close" type="button" data-more="${p.id}" aria-label="إغلاق">×</button>
+              <p class="more-desc">${esc(p.desc || '')}</p>
+              <h4>التعريف</h4>
+              <p>${esc(p.intro || '')}</p>
+              <h4>المميزات</h4>
+              <ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+            </div>
+          </article>
+        `;
+      }).join('');
 
-    grid.addEventListener('click', (e) => {
-      const m = e.target.closest('[data-more]');
+      grid.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-more]');
 
-      if (m) {
-        const card = m.closest('.product');
-        const open = !card.classList.contains('open');
+        if (m) {
+          const card = m.closest('.product');
+          const open = !card.classList.contains('open');
 
-        card.classList.toggle('open', open);
-        card.querySelector('.more-btn').setAttribute('aria-expanded', open);
-        card.querySelector('.more-btn').textContent =
-          open ? 'إخفاء التفاصيل ›' : 'اعرف المزيد ‹';
+          card.classList.toggle('open', open);
+          card.querySelector('.more-btn').setAttribute('aria-expanded', open);
+          card.querySelector('.more-btn').textContent = open ? 'إخفاء التفاصيل ›' : 'اعرف المزيد ‹';
 
-        if (open) setTimeout(() =>
-          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+          if (open) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+          return;
+        }
 
-        return;
-      }
+        const b = e.target.closest('[data-add]');
+        if (!b) return;
 
-      const b = e.target.closest('[data-add]');
-      if (!b) return;
+        Cart.add(b.dataset.add);
+        toast('تمت الإضافة للسلة');
+        if (window.FX) FX.flyToCart(b);
+      });
+    }
 
-      Cart.add(b.dataset.add);
-      toast('تمت الإضافة للسلة');
-      if (window.FX) FX.flyToCart(b);
-    });
+    const v = $('#video-box');
+    if (v) {
+      if (C.VIDEO_URL) v.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(C.VIDEO_URL) + '"></video>';
+      else v.innerHTML = '<div class="video-ph"><div class="play"></div><strong>مكان الإعلان (موشن جرافيك)</strong><span>سيتم إضافة الفيديو قريبًا</span></div>';
+    }
   }
 
   const v = $('#video-box');
