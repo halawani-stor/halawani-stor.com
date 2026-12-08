@@ -345,9 +345,6 @@
 
   /* ---------------- home ---------------- */
 
-
-
-/* ---- استبدل دالة initHome كلها في js/app.js بهذه النسخة ---- */
   function initHome() {
     const grid = $('#products-grid');
 
