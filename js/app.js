@@ -823,6 +823,7 @@
       if (Date.now() - ls.get('hn_last_contact', 0) < 20000) { box.innerHTML = '<div class="msg err">انتظر لحظات قبل إرسال رسالة أخرى</div>'; return; }
       const name = f.name.value.trim(), phone = f.phone.value.trim(), message = f.message.value.trim();
       if (name.length < 2 || message.length < 5) { box.innerHTML = '<div class="msg err">اكتب الاسم والرسالة</div>'; return; }
+      if (!/^\+?[0-9\s-]{8,16}$/.test(phone)) { box.innerHTML = '<div class="msg err">اكتب رقم الجوال بشكل صحيح</div>'; return; }
       const btn = f.querySelector('button'); btn.disabled = true;
       try {
         await sendEmail('رسالة جديدة من ' + name, 'الاسم: ' + name + '\nالهاتف: ' + (phone || '-') + '\n\n' + message, { name, email: f.email.value.trim() || undefined });
