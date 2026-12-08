@@ -21,11 +21,9 @@
         <h2>بيانات التوصيل</h2>
         <form id="order-form" novalidate>
           <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="phone">رقم التليفون</label><input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" required></div>
-          <div class="field"><label for="city">المدينة</label><input id="city" name="city" autocomplete="address-level2" placeholder="مثال: رابغ، جدة، الرياض" required></div>
+          <div class="field"><label for="phone">رقم الجوال <span class="opt">(يفضل أن يكون عليه واتساب)</span></label><input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" required></div>          <div class="field"><label for="city">المدينة</label><input id="city" name="city" autocomplete="address-level2" placeholder="مثال: رابغ، جدة، الرياض" required></div>
           <div class="field"><label for="address">العنوان بالتفصيل</label><textarea id="address" name="address" autocomplete="street-address" placeholder="المدينة، الحي، الشارع، رقم المبنى، أقرب معلم" required></textarea></div>
-          <div class="field"><label for="email">البريد الإلكتروني <span class="opt">(للتواصل معك بخصوص الطلب)</span></label><input id="email" name="email" type="email" dir="ltr" autocomplete="email" required></div>
-          <div class="field"><label for="national">العنوان الوطني المختصر <span class="opt">(4 حروف إنجليزية و4 أرقام)</span></label><input id="national" name="national" dir="ltr" maxlength="8" placeholder="مثال: ABCD1234" autocomplete="off" required></div>
+          <div class="field"><label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label><input id="email" name="email" type="email" dir="ltr" autocomplete="email"></div>          <div class="field"><label for="national">العنوان الوطني المختصر <span class="opt">(4 حروف إنجليزية و4 أرقام)</span></label><input id="national" name="national" dir="ltr" maxlength="8" placeholder="مثال: ABCD1234" autocomplete="off" required></div>
           <div class="field"><label for="notes">ملاحظات <span class="opt">(اختياري)</span></label><textarea id="notes" name="notes"></textarea></div>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
