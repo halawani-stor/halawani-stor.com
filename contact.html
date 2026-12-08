@@ -19,8 +19,7 @@
       <hr style="border:0;border-top:1px dashed var(--line);margin:20px 0">
       <form id="contact-form" novalidate>
         <div class="field"><label for="name">الاسم</label><input id="name" name="name" required></div>
-        <div class="field"><label for="phone">رقم التليفون <span class="opt">(اختياري)</span></label><input id="phone" name="phone" type="tel" dir="ltr"></div>
-        <div class="field"><label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label><input id="email" name="email" type="email" dir="ltr"></div>
+        <div class="field"><label for="phone">رقم الجوال <span class="opt">(يفضل أن يكون عليه واتساب)</span></label><input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" required></div>        <div class="field"><label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label><input id="email" name="email" type="email" dir="ltr"></div>
         <div class="field"><label for="message">رسالتك</label><textarea id="message" name="message" required></textarea></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div id="contact-msg"></div>
