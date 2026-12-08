@@ -486,10 +486,10 @@
       const problems = [];
       if (customer.name.length < 3) problems.push('اكتب الاسم بالكامل');
       if (customer.city.length < 2) problems.push('اكتب اسم المدينة');
-      if (!/^\+?[0-9\s-]{8,16}$/.test(customer.phone)) problems.push('رقم التليفون غير صحيح');
+      if (!/^\+?[0-9\s-]{8,16}$/.test(customer.phone)) problems.push('رقم الجوال غير صحيح');
       if (customer.address.length < 10) problems.push('اكتب العنوان بالتفصيل (المدينة، الحي، الشارع، رقم المبنى)');
       if (!/^[A-Z]{4}[0-9]{4}$/.test(customer.national)) problems.push('اكتب العنوان الوطني المختصر: 4 حروف إنجليزية و4 أرقام، مثل ABCD1234');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) problems.push('اكتب بريدك الإلكتروني بشكل صحيح');
+      if (customer.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) problems.push('البريد الإلكتروني غير صحيح (أو اتركه فارغًا)');
       const last = ls.get('hn_last_submit', 0);
       if (Date.now() - last < 30000) problems.push('من فضلك انتظر نصف دقيقة قبل إرسال طلب جديد');
       if (problems.length) { errBox.innerHTML = '<div class="msg err">' + problems.map(esc).join('<br>') + '</div>'; return; }
@@ -522,7 +522,7 @@
             if (C.CUSTOMER_EMAILS === false) return;
             if (C.TEST_MODE) {
               try { await sendEmail('[تجربة - رسالة العميل] ارفع إيصال الدفع لطلبك رقم ' + order.id, 'تجربة: هذه الرسالة كانت ستصل للعميل على ' + customer.email + '\n\n' + customerEmailText(order), { name: customer.name, order_id: order.id }); sent.customer = 'sent'; } catch (x) { sent.customer = 'failed'; sent.custErr = String((x && x.message) || x); }
-            } else if (em && em.customerReady()) { try { await em.sendUploadRequest(order); sent.customer = 'sent'; } catch (x) { sent.customer = 'failed'; } }
+            } else if (em && em.customerReady() && customer.email) { try { await em.sendUploadRequest(order); sent.customer = 'sent'; } catch (x) { sent.customer = 'failed'; } }
           })()
         ]);
         Cart.clear();
