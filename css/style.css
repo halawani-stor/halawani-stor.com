@@ -625,3 +625,7 @@ html{overflow-x:clip}
   .po-badge{font-size:.7rem}
   .soldout-ribbon{font-size:.7rem;padding:3px 9px}
 }
+
+
+.card.product:after{display:none}
+.product .jar img{animation:none!important}
