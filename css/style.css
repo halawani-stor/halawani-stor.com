@@ -629,3 +629,22 @@ html{overflow-x:clip}
 
 .card.product:after{display:none}
 .product .jar img{animation:none!important}
+
+
+/* أزرار كارت المنتج: أسود ثابت في الفاتح والدارك */
+.product .btn-outline{
+  color:#111 !important;
+  border-color:#111 !important;
+  background:transparent;
+}
+.product .btn-outline:hover{
+  background:#111 !important;
+  color:#fff !important;
+  border-color:#111 !important;
+}
+.product .more-btn{
+  color:#111 !important;
+}
+.product .more-btn:hover{
+  color:#a8690a !important;
+}
