@@ -57,6 +57,6 @@
     }
   };
   window.FX = FX;
-  const go = () => { setTimeout(() => { FX.start(); FX.heroDrops(); FX.reveal(); }, 300); };
+  const go = () => { setTimeout(() => { FX.reveal(); }, 300); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
