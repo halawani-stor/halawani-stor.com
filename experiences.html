@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<title>تجارب وتقييمات النحالين | الحلواني</title>
+<script>(function(){try{var t=localStorage.getItem('hn_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.vid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto}@media(max-width:700px){.vid-grid{grid-template-columns:repeat(2,1fr);gap:12px}.vid-slot .play{width:46px;height:46px}.vid-slot span{font-size:.8rem}}
+.vid-slot{aspect-ratio:1/1;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(160deg,#fff8e4,#f3dfab);border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--head);text-align:center}
+.vid-slot .play{width:62px;height:62px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(120,70,5,.3)}
+.vid-slot .play:after{content:"";border-inline-start:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;transform:scaleX(-1);margin-inline-start:4px}
+.vid-slot span{font-weight:700;font-size:.95rem}
+.vid-slot video,.vid-slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+.vid-slot.filled{border:0}
+:root[data-theme="dark"] .vid-slot{background:linear-gradient(160deg,#211d12,#15130d)}
+.xp-intro{text-align:center;max-width:680px;margin:0 auto 22px;line-height:1.9;color:var(--ink)}
+</style>
+</head>
+<body data-page="experiences">
+<header id="site-header"></header>
+<div class="page-head"><div class="container"><h1>تجارب وتقييمات النحالين</h1></div></div>
+
+<main>
+  <div class="container"><p class="xp-intro" style="margin-top:28px">آراء النحالين اللي جرّبوا شمع الأساس وعبوات الحلواني. شاركنا تجربتك وقيّم المنتج، فرأيك يهمّنا ويفيد غيرك من النحالين.</p></div>
+
+  <div id="reviews-root"></div>
+
+  <section class="section alt" id="videos">
+    <div class="container">
+      <div class="section-title"><h2>آراء النحالين بالفيديو</h2><p>تجارب حقيقية من مناحل جرّبت منتجاتنا</p></div>
+      <div class="vid-grid" id="vid-grid"></div>
+      <p style="text-align:center;margin-top:26px"><a class="btn btn-primary" href="buy.html">اطلب الآن</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/fx.js"></script>
+<script>
+/* ===== فيديوهات آراء النحالين =====
+   حالياً أماكن فارغة. لما يجهز فيديو: ضع رابطه بين علامتي الاقتباس بالترتيب.
+   يقبل رابط ملف mp4 (مثل images/v1.mp4) أو رابط YouTube.
+   عدد الأماكن = عدد العناصر في القائمة (أضف '' لزيادة مكان). */
+(function () {
+  var VIDEOS = ['', '', '', ''];
+  var g = document.getElementById('vid-grid'); if (!g) return;
+  function yt(u) { var m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
+  g.innerHTML = VIDEOS.map(function (u) {
+    if (!u) return '<div class="vid-slot"><div class="play"></div><span>فيديو قريبًا</span></div>';
+    var id = yt(u);
+    if (id) return '<div class="vid-slot filled"><iframe src="https://www.youtube.com/embed/' + id + '" loading="lazy" allowfullscreen title="رأي نحّال"></iframe></div>';
+    return '<div class="vid-slot filled"><video controls playsinline preload="metadata" src="' + String(u).replace(/"/g, '') + '"></video></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
