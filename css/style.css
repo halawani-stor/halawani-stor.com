@@ -692,3 +692,14 @@ html{overflow-x:clip}
 .notice-bar .btn:hover{background:#fff;color:#2b1a05}
 @keyframes nbpulse{50%{transform:scale(1.2) rotate(-8deg)}}
 @media(max-width:600px){.notice-bar p{font-size:.92rem}.notice-bar .btn{width:100%}}
+
+
+
+
+
+/* تحسينات الفاتورة */
+.invoice-wrap{text-align:center;margin:10px 0}
+.is-org{text-align:center;border-bottom:1px solid #e3d9bd;padding-bottom:8px;margin-bottom:10px}
+.is-org strong{display:block;font-size:1.02rem;color:#4a2c08}.is-org span{font-size:.9rem;color:#6b5a30}
+.is-paid.wait{border-color:#a8690a;color:#a8690a}
+.is-dl{margin-top:12px}
