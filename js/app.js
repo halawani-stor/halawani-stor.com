@@ -287,7 +287,7 @@
   /* ---------------- shared layout ---------------- */
   const FLAG = '<img src="images/flag.jpg" alt="علم المملكة العربية السعودية" width="44" height="30">';
   function renderShell() {
-    const nav = [['index.html', 'الرئيسية', 'home'], ['buy.html', 'شراء', 'buy'], ['about.html', 'من نحن', 'about'], ['faq.html', 'الأسئلة الشائعة', 'faq'], ['contact.html', 'تواصل معنا', 'contact']];
+    const nav = [['index.html', 'الرئيسية', 'home'], ['buy.html', 'شراء', 'buy'], ['about.html', 'من نحن', 'about'], ['faq.html', 'الأسئلة الشائعة', 'faq'], ['experiences.html', 'تجارب النحالين', 'experiences'], ['contact.html', 'تواصل معنا', 'contact']];
     const h = $('#site-header');
     if (h) {
       h.className = 'site-header';
