@@ -9,7 +9,7 @@
     bees: [],
     start() {
       if (reduce) return;
-      const n = innerWidth < 700 ? 2 : 3;
+      const n = innerWidth < 700 ? 1 : 2;
       for (let i = 0; i < n; i++) {
         const el = document.createElement('div'); el.className = 'fx-bee'; el.innerHTML = BEE; document.body.appendChild(el);
         const b = { el, x: Math.random() * innerWidth, y: 120 + Math.random() * 300, t: Math.random() * 100, sp: .6 + Math.random() * .7, tx: 0, ty: 0, dir: 1, spin: 0 };
@@ -57,6 +57,6 @@
     }
   };
   window.FX = FX;
-  const go = () => { setTimeout(() => { FX.reveal(); }, 300); };
+  const go = () => { setTimeout(() => { FX.start(); FX.reveal(); }, 300); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
