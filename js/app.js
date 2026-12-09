@@ -428,7 +428,7 @@
     const v = $('#video-box');
     if (v) {
       if (C.VIDEO_URL) v.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(C.VIDEO_URL) + '"></video>';
-      else v.innerHTML = '<div class="video-ph"><div class="play"></div><strong>مكان الإعلان (موشن جرافيك)</strong><span>سيتم إضافة الفيديو قريبًا</span></div>';
+      else v.innerHTML = '<div class="video-ph"><div class="play"></div><strong>مكان الإعلان </strong><span>سيتم إضافة الفيديو قريبًا</span></div>';
     }
   }
 
