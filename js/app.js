@@ -575,6 +575,7 @@
         '<button class="btn btn-outline btn-sm" id="cp-iban">نسخ الآيبان</button>' +
         '<button class="btn btn-outline btn-sm" id="cp-id">نسخ رقم الطلب</button></div>' +
         waBlock(o) +
+        '<h3 style="margin:22px 0 4px">🧾 فاتورة طلبك</h3>' + invoiceHTML(o) +
         '<div class="msg info" style="text-align:right;margin-top:16px">📸 <strong>احتفظ بفاتورة (لقطة شاشة) عملية الدفع.</strong><br>' + how + '<br>🔖 احفظ رابط صفحة الرفع (أضفها للمفضلة) لتتابع حالة طلبك وتعرف متى يتم تأكيده.</div>' +
         '<a class="btn btn-primary" href="' + esc(upLink) + '">ارفع إيصال الدفع</a>' +
         (sent.owner === 'failed' ? '<div class="msg err">تم حفظ طلبك، لكن تعذر إشعار المتجر بالبريد تلقائيًا. احتفظ برقم الطلب وارفع الإيصال من الزر أعلاه.</div>' : '') +
