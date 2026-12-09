@@ -677,3 +677,6 @@ html{overflow-x:clip}
 .rv-item p{margin:8px 0;line-height:1.8}.rv-item time{font-size:.8rem;color:var(--muted)}
 .rv-empty{text-align:center;color:var(--muted);grid-column:1/-1}
 @media(max-width:560px){.rv-row{grid-template-columns:70px auto 22px;gap:6px}.rv-star{width:19px;height:19px}.reviews-sec .rv-head .btn{width:100%}}
+
+
+.links a{white-space:nowrap;padding-inline:11px}
