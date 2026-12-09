@@ -588,20 +588,44 @@
 
 
   /* ---------------- فاتورة العميل بعد التأكيد (بالختم) ---------------- */
+ /* ---------- الفاتورة (استبدل دالة invoiceHTML القديمة كلها بهذا الكود) ---------- */
   function invoiceHTML(o) {
     const c = o.customer || {};
     const items = o.items || [];
-    return '<div class="invoice-sheet" id="inv-' + esc(o.id) + '">' +
+    const paid = o.status === 'confirmed' || o.status === 'shipped';
+    return '<div class="invoice-wrap"><div class="invoice-sheet" id="inv-' + esc(o.id) + '">' +
+      '<div class="is-org"><strong>' + esc((C.BANK && C.BANK.holder) || C.STORE_NAME) + '</strong>' +
+      (C.COMMERCIAL_REG ? '<span>السجل التجاري: <bdi>' + esc(C.COMMERCIAL_REG) + '</bdi></span>' : '') + '</div>' +
       '<div class="is-head"><img src="images/logo.png" alt="' + esc(C.STORE_NAME) + '" height="64"><div class="is-title"><strong>فاتورة طلب</strong><span dir="ltr">' + esc(o.id) + '</span></div></div>' +
       '<div class="is-meta">' + (o.created_at ? '<div>التاريخ: ' + esc(fmtDate(o.created_at)) + '</div>' : '') +
       (c.name ? '<div>العميل: ' + esc(c.name) + '</div>' : '') + (c.city ? '<div>المدينة: ' + esc(c.city) + '</div>' : '') + '</div>' +
       (items.length ? '<table class="is-tbl"><thead><tr><th>المنتج</th><th>الكمية</th><th>السعر</th></tr></thead><tbody>' +
         items.map((i) => '<tr><td>' + esc(i.name) + '</td><td>' + esc(i.qty) + '</td><td>' + fmt((Number(i.price) || 0) * (Number(i.qty) || 1)) + '</td></tr>').join('') + '</tbody></table>' : '') +
       '<div class="is-tot"><span>الإجمالي (شامل الشحن والضريبة)</span><strong>' + fmt(o.total) + '</strong></div>' +
-      '<div class="is-foot"><div class="is-paid">✔ تم استلام المبلغ<br><small>' + esc(STATUS[o.status] || '') + '</small></div><img class="is-seal" src="images/seal.png" alt="ختم المؤسسة" width="120" height="120"></div>' +
-      '<p class="is-note">📸 خذ لقطة شاشة (Screenshot) لهذه الفاتورة واحتفظ بها.</p></div>';
+      '<div class="is-foot"><div class="is-paid ' + (paid ? '' : 'wait') + '">' + (paid ? '✔ تم استلام المبلغ' : '⏳ بانتظار الدفع') + '<br><small>' + esc(STATUS[o.status] || '') + '</small></div>' +
+      '<img class="is-seal" src="images/seal.png" alt="ختم المؤسسة" width="120" height="120"></div>' +
+      '<p class="is-note">شكرًا لثقتكم — ' + esc(C.STORE_NAME) + '</p></div>' +
+      '<button class="btn btn-primary is-dl" type="button" data-inv="inv-' + esc(o.id) + '" data-name="' + esc(o.id) + '">⬇ تحميل الفاتورة (صورة)</button></div>';
   }
 
+  /* تحميل الفاتورة كصورة PNG */
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('.is-dl'); if (!b) return;
+    const el = document.getElementById(b.dataset.inv); if (!el) return;
+    const old = b.textContent; b.disabled = true; b.textContent = 'جاري التجهيز...';
+    try {
+      if (!window.html2canvas) await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      });
+      const canvas = await window.html2canvas(el, { scale: 2, backgroundColor: '#fffdf6', useCORS: true });
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png'); a.download = 'فاتورة-' + b.dataset.name + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (err) { toast('تعذر التحميل، خذ لقطة شاشة للفاتورة'); }
+    b.disabled = false; b.textContent = old;
+  });
   /* ---------------- order card (account + admin) ---------------- */
   function orderCard(o, admin) {
     const c = o.customer || {};
